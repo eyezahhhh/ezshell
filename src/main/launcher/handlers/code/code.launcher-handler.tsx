@@ -19,6 +19,7 @@ import styles from "./code.launcher-handler.style";
 import { compareString } from "@util/string";
 import Config from "@util/config";
 import { PERSISTENT_STORAGE_DIRECTORY } from "@const/persistent-storage-directory";
+import { dispatchExec, shellQuote } from "@util/hyprland";
 
 const CACHE_LOCATION = `${PERSISTENT_STORAGE_DIRECTORY}/code-recent.txt`;
 const PREFIX = "code";
@@ -317,7 +318,7 @@ export class CodeLauncherHandler extends LauncherHandler {
 		window.visible = false;
 
 		const hyprland = AstalHyprland.get_default();
-		hyprland.message(`dispatch exec ${COMMAND} "${path}"`);
+		dispatchExec(hyprland, `${COMMAND} ${shellQuote(path)}`);
 
 		try {
 			const icons = await getIcons(path);
@@ -342,7 +343,7 @@ export class CodeLauncherHandler extends LauncherHandler {
 			const contents =
 				this.cache.map((e) => `${e.frequency} ${e.path}`).join("\n") + "\n";
 
-			console.log("Writing code file:", CACHE_LOCATION, contents);
+			// console.log("Writing code file:", CACHE_LOCATION, contents);
 
 			await writeFileOrSymlink(CACHE_LOCATION, contents);
 		} catch (e) {

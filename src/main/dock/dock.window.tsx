@@ -20,6 +20,7 @@ import {
 } from "gnim";
 import styles from "./dock.window.style";
 import { compareString } from "@util/string";
+import { dispatchExec } from "@util/hyprland";
 
 interface Props {
 	gdkMonitor: Gdk.Monitor;
@@ -111,8 +112,9 @@ export function DockWindow({ gdkMonitor }: Props) {
 									}
 
 									const hyprland = AstalHyprland.get_default();
-									hyprland.message(
-										`dispatch exec ${executable.join("").trim()}`,
+									dispatchExec(
+										hyprland,
+										executable.join("").trim(),
 									);
 								},
 							});

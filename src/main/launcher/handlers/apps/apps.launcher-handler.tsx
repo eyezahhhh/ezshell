@@ -5,6 +5,7 @@ import { getValidIcon } from "@util/icon";
 import GObject from "gnim/gobject";
 import AstalHyprland from "gi://AstalHyprland?version=0.1";
 import styles from "./apps.launcher-handler.style";
+import { dispatchExec } from "@util/hyprland";
 
 export class AppsLauncherHandler extends LauncherHandler {
 	private apps: AstalApps.Application[] = [];
@@ -99,7 +100,7 @@ export class AppsLauncherHandler extends LauncherHandler {
 		}
 
 		const hyprland = AstalHyprland.get_default();
-		hyprland.message(`dispatch exec ${executable.join("").trim()}`);
+		dispatchExec(hyprland, executable.join("").trim());
 	}
 
 	public onLauncherOpen() {

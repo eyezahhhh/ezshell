@@ -11,6 +11,7 @@ import { toSearchParams } from "@util/string";
 import AstalHyprland from "gi://AstalHyprland?version=0.1";
 import styles from "./firefox.launcher-handler.style";
 import { ROOT } from "@const/root";
+import { dispatchExec, shellQuote } from "@util/hyprland";
 
 const MOZLZ4_FILE = `${HOME}/.mozilla/firefox/default/search.json.mozlz4`;
 
@@ -233,9 +234,7 @@ export class FirefoxLauncherHandler extends LauncherHandler {
 			.join(encodeURIComponent(query));
 
 		const hyprland = AstalHyprland.get_default();
-		hyprland.message(
-			`dispatch exec firefox ${url}`, // todo: sanitize
-		);
+		dispatchExec(hyprland, `firefox ${shellQuote(url)}`);
 		window.visible = false;
 	}
 

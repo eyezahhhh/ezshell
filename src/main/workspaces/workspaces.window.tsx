@@ -17,6 +17,7 @@ import { getWindowIcon } from "@util/icon";
 import app from "ags/gtk4/app";
 import { createCursorPointer } from "@util/ags";
 import { loop } from "@util/array";
+import { dispatchWorkspace } from "@util/hyprland";
 
 const syncHyprland = async (hyprland: AstalHyprland.Hyprland) => {
 	await Promise.all([
@@ -175,7 +176,7 @@ export function WorkspacesWindow() {
 			workspace = hyprland.get_workspace(workspace);
 		}
 		if (workspace) {
-			hyprland.message(`dispatch workspace ${workspace.id}`);
+			dispatchWorkspace(hyprland, workspace.id);
 		}
 		setActiveWorkspace(null);
 	};

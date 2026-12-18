@@ -5,6 +5,7 @@ import { ToggleButton } from "@components/toggle-button/toggle-button";
 import styles from "./control-center.menu-handler.style";
 import AstalHyprland from "gi://AstalHyprland?version=0.1";
 import { exec } from "ags/process";
+import { dispatchExit } from "@util/hyprland";
 
 export class ControlCenterMenuHandler extends MenuHandler {
 	constructor() {
@@ -25,7 +26,7 @@ export class ControlCenterMenuHandler extends MenuHandler {
 				<ToggleButton onClicked={() => exec("reboot")}>
 					<image iconName="system-reboot-symbolic" />
 				</ToggleButton>
-				<ToggleButton onClicked={() => hyprland.message("dispatch exit")}>
+				<ToggleButton onClicked={() => dispatchExit(hyprland)}>
 					<image iconName="system-switch-user-symbolic" />
 				</ToggleButton>
 			</box>

@@ -9,6 +9,7 @@ import { BluetoothDevice } from "@components/bluetooth-device/bluetooth-device";
 import { doesCommandExist } from "@util/cli";
 import AstalHyprland from "gi://AstalHyprland?version=0.1";
 import { setMenu } from "main/menu/menu.manager";
+import { dispatchExec } from "@util/hyprland";
 
 export class BluetoothMenuHandler extends MenuHandler {
 	private isBluemanInstalled: Accessor<boolean>;
@@ -67,8 +68,9 @@ export class BluetoothMenuHandler extends MenuHandler {
 												<ToggleButton
 													cssClasses={[styles.button]}
 													onClicked={() => {
-														AstalHyprland.get_default().message(
-															`dispatch exec blueman-manager`,
+														dispatchExec(
+															AstalHyprland.get_default(),
+															"blueman-manager",
 														);
 														setMenu(null);
 													}}

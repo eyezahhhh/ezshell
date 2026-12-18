@@ -61,7 +61,7 @@ export class DictionaryLauncherHandler extends LauncherHandler {
 				if (cancellable.is_cancelled()) {
 					return;
 				}
-				console.error(`Error fetching dictionary for query "${query}":`, e);
+				// console.error(`Error fetching dictionary for query "${query}":`, e);
 			})
 			.finally(() => {
 				if (this.cancellable == cancellable) {

@@ -9,6 +9,7 @@ import { Destroyer } from "@util/destroyer";
 import styles from "./vm.launcher-handler.style";
 import { doesCommandExist } from "@util/cli";
 import Config from "@util/config";
+import { dispatchExec } from "@util/hyprland";
 
 const PREFIX = "vm";
 
@@ -275,7 +276,7 @@ export class VMLauncherHandler extends LauncherHandler {
 				<button
 					onClicked={() => {
 						const hyprland = AstalHyprland.get_default();
-						hyprland.message("dispatch exec looking-glass-client");
+						dispatchExec(hyprland, "looking-glass-client");
 						window.visible = false;
 					}}
 				>

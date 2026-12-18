@@ -9,6 +9,7 @@ import AstalHyprland from "gi://AstalHyprland";
 import styles from "./wallpaper.launcher-handler.style";
 import { createList } from "@util/ags";
 import LazyList from "@components/lazy-list";
+import { dispatchExec, shellQuote } from "@util/hyprland";
 
 export class WallpaperLauncherHandler extends LauncherHandler {
 	private readonly wallpaper = Wallpaper.get_default();
@@ -77,8 +78,9 @@ export class WallpaperLauncherHandler extends LauncherHandler {
 									halign={Gtk.Align.CENTER}
 									onClicked={() => {
 										const hyprland = AstalHyprland.get_default();
-										hyprland.message(
-											`dispatch exec nemo ${current.getMutablePath()}`,
+										dispatchExec(
+											hyprland,
+											`nemo ${shellQuote(current.getMutablePath())}`,
 										);
 										window.visible = false;
 									}}
